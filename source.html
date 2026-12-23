@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>רדאר שימושי לשלישי · TARA (אב-טיפוס)</title>
+<meta name="description" content="קולות קוראים, תמיכות, דיוני כנסת, מחקרים, החלטות ממשלה וחקיקה שרלוונטיים לעמותות ולחברה האזרחית בישראל. אב-טיפוס להדגמה.">
+<meta name="theme-color" content="#565656">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
+<style>
+/* ============================================================
+   משתני עיצוב (Design tokens)
+   הערכים נמדדו באתר tara-il.com ב-23.12.2026.
+   כשיגיע עיצוב חדש של TARA מחליפים רק את הערכים כאן.
+   ============================================================ */
+:root{
+  /* צבעי המותג */
+  --green:#87BE3E;          /* הירוק של TARA: כפתורים, קו מכחול, קשת המועד */
+  --green-mid:#55831C;      /* לכותרת גדולה בלבד (ניגודיות 3:1) */
+  --green-ink:#46700F;      /* לטקסט ירוק בגודל רגיל (ניגודיות 4.5:1) */
+  --green-soft:#E7F1D9;     /* העיגולים הבהירים שברקע האתר */
+  --on-green:#23300E;
+  --bar:#565656;            /* פס הניווט והעיגול שבסמל */
+  --sky:#A2D6E9;            /* השמיים של האזור הראשי */
+  /* טקסט, רקעים וקווים */
+  --ink:#111314; --text:#54595F; --muted:#666B70;
+  --page:#F9F9F9; --surface:#FFFFFF; --sunken:#EDEDED;
+  --line:#DADCD8; --line-strong:#565656;
+  --urgent:#B93A0B; --urgent-soft:#FBE7DD;
+  /* צורה */
+  --pill:25px; --r:10px;
+  --shadow:0 0 10px rgba(0,0,0,.2);          /* הצל שבאתר */
+  --shadow-soft:0 2px 14px rgba(66,73,96,.12);
+  /* תנועה: קצב אחיד לכל הרכיבים */
+  --fast:.15s; --mid:.26s; --slow:.38s;
+  --out:cubic-bezier(.2,.8,.2,1); --in:cubic-bezier(.4,0,1,1);
+  --font:"Heebo","Segoe UI",Arial,sans-serif;
+  --top:70px; --tabs:58px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable;scroll-padding-top:calc(var(--top) + var(--tabs) + 16px)}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.55;color:var(--text);background:var(--page)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button,a,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,summary{cursor:pointer}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+:focus-visible{outline:3px solid var(--green-ink);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;top:-80px;inset-inline-start:12px;background:var(--green);color:var(--on-green);padding:12px 20px;border-radius:var(--pill);font-weight:700;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- כפתורים ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:2px solid transparent;border-radius:var(--pill);padding:0 20px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background var(--fast),border-color var(--fast),color var(--fast),transform var(--fast)}
+.btn:active,.icon-btn:active{transform:scale(.96)}
+.btn svg,.icon-btn svg{width:19px;height:19px;flex-shrink:0}
+.btn-green{background:var(--green);color:var(--on-green)}
+.btn-green:hover{background:#79AE32}
+.btn-line{background:transparent;border-color:var(--line-strong);color:#3b3f44}
+.btn-line:hover{background:var(--bar);color:#fff}
+.btn:disabled{opacity:.45;cursor:default;pointer-events:none}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--text);text-decoration:none;flex-shrink:0;transition:background var(--fast),color var(--fast),transform var(--fast)}
+.icon-btn:hover{background:var(--green-soft);color:var(--green-ink)}
+.icon-btn[aria-pressed="true"]{color:var(--green-ink)}
+.icon-btn[aria-pressed="true"] svg,.btn[aria-pressed="true"] svg{fill:var(--green)}
+.icon-btn.pop svg{animation:pop var(--slow) var(--out)}
+@keyframes pop{40%{transform:scale(1.35)}}
+.textbtn{background:none;border:0;padding:4px 2px;color:var(--green-ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.textbtn:hover{text-decoration-thickness:2px}
+
+/* ---------- פס עליון ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bar);color:#fff}
+.topbar .wrap{display:flex;align-items:stretch;gap:6px;height:var(--top)}
+.navlink{display:inline-flex;align-items:center;gap:8px;padding:0 17px;background:none;border:0;border-bottom:3px solid transparent;color:#fff;font-size:17px;text-decoration:none;transition:border-color var(--mid),color var(--mid)}
+.navlink:hover,.navlink[aria-current="page"]{border-bottom-color:var(--green)}
+.topbar :focus-visible{outline-color:#fff;outline-offset:-4px}
+.pillnum{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--green);color:var(--on-green);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.topbar .btn{align-self:center;margin-inline-start:12px;min-height:40px;font-size:16px}
+.logo{margin-inline-start:auto;display:flex;align-items:center}
+.logo img{height:46px;width:auto;display:block}
+
+/* ---------- אזור ראשי ---------- */
+.hero{position:relative;background:linear-gradient(180deg,var(--sky) 0%,#D3ECF5 48%,#fff 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),0 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:48px;padding-bottom:92px}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;margin:0;font-weight:500;letter-spacing:-.015em}
+h1 span{display:block;color:var(--green-mid)}
+.brush{display:block;width:min(340px,80%);height:13px;margin:12px 0 14px;color:var(--green)}
+.brush path{fill:currentColor}
+.lead{font-size:19px;line-height:1.5;color:#3f4449;max-width:46ch;margin:0 0 24px}
+.searchbox{position:relative;max-width:600px}
+.searchbox>svg{position:absolute;inset-inline-start:20px;top:18px;width:22px;height:22px;color:var(--text);pointer-events:none}
+.searchbox input{width:100%;height:58px;border-radius:29px;border:2px solid var(--bar);background:#fff;padding-block:0;padding-inline:54px 60px;font-size:18px;color:var(--ink);transition:border-color var(--fast),box-shadow var(--fast)}
+.searchbox input::placeholder{color:var(--muted);opacity:1}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox input:focus{outline:none;border-color:var(--green-ink);box-shadow:0 0 0 4px rgba(135,190,62,.4)}
+.searchbox .icon-btn{position:absolute;inset-inline-end:7px;top:7px}
+.tries{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:12px 6px 0;font-size:15.5px}
+.asof{margin:22px 6px 0;font-size:14.5px;color:#484d52}
+
+/* הרדאר, בתוך עיגול המכחול של TARA */
+.radar{position:relative;width:min(400px,100%);aspect-ratio:1;margin:0;justify-self:center}
+.radar .enso{position:absolute;inset:-7% -8% -5% -9%;width:117%;height:112%;color:var(--green)}
+.scope{position:absolute;inset:13%;border-radius:50%;background:#fff;overflow:hidden}
+.scope .ring{position:absolute;border-radius:50%;border:1px solid #C9D7B4}
+.scope .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(135,190,62,0) 290deg,rgba(135,190,62,.4) 360deg);animation:spin 4.5s linear 1 forwards}
+@keyframes spin{85%{opacity:1}to{transform:rotate(360deg);opacity:0}}
+.scope .hub{position:absolute;inset:44.5%;border-radius:50%;background:var(--bar)}
+.ringlabel{position:absolute;left:50%;transform:translate(-50%,-50%);background:#fff;padding:0 6px;font-size:12.5px;line-height:1.2;color:var(--text);z-index:1;pointer-events:none;border-radius:6px}
+.blip{position:absolute;width:24px;height:24px;margin:-12px;display:grid;place-items:center;cursor:pointer;animation:blip var(--slow) var(--out) backwards}
+.blip::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--green-mid);box-shadow:0 0 0 2px #fff;transition:transform var(--fast)}
+.blip.u::before{background:var(--urgent);border-radius:2px;transform:rotate(45deg)}
+.blip:hover{z-index:3}.blip:hover::before{transform:scale(1.5)}.blip.u:hover::before{transform:rotate(45deg) scale(1.5)}
+@keyframes blip{from{opacity:0;transform:scale(0)}}
+.tip{position:absolute;z-index:5;width:220px;background:var(--bar);color:#fff;border-radius:var(--r);padding:8px 12px;font-size:14px;line-height:1.35;pointer-events:none;opacity:0;transform:translate(50%,-100%) translateY(-6px);transition:opacity var(--fast)}
+.tip.on{opacity:1}
+.tip b{display:block;font-weight:700}
+.radar figcaption{position:absolute;top:100%;inset-inline:0;text-align:center;font-size:14px;margin-top:22px}
+.radar figcaption i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green-mid);margin-inline-end:5px}
+.radar figcaption i.u{background:var(--urgent);border-radius:2px;transform:rotate(45deg);margin-inline:14px 7px}
+
+/* ---------- מספרים ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-14px;position:relative}
+.stat{background:none;border:0;border-inline-start:1px solid var(--line);padding:10px 22px 14px;text-align:start;transition:background var(--fast);border-radius:0}
+.stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-size:40px;line-height:1.1;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:16px;border-bottom:2px solid transparent;transition:border-color var(--fast)}
+.stat:hover span{border-bottom-color:var(--green)}
+.stat.u b{color:var(--urgent)}
+
+/* ---------- מדורים ---------- */
+.tabsbar{position:sticky;top:var(--top);z-index:30;background:var(--page);border-bottom:1px solid var(--line);margin-top:26px}
+.tabsbar .wrap{display:flex;align-items:center;gap:8px}
+.tabs{position:relative;display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;height:var(--tabs)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;background:none;border:0;padding:0 13px;font-size:16.5px;color:var(--text);display:inline-flex;gap:7px;align-items:center;transition:color var(--fast)}
+.tab:first-of-type{padding-inline-start:4px}
+.tab:hover,.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]{font-weight:700}
+.tab .n{font-size:13.5px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab:focus-visible{outline-offset:-4px}
+.ink{position:absolute;bottom:0;left:0;width:100px;height:4px;background:var(--green);transform-origin:0 0;transition:transform var(--slow) var(--out),opacity var(--fast);pointer-events:none}
+
+/* ---------- מבנה: מסננים ותוצאות ---------- */
+main .wrap{display:grid;grid-template-columns:268px minmax(0,1fr);gap:0 44px;padding-top:30px;padding-bottom:90px;align-items:start}
+.sec-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{margin:0;font-size:32px;line-height:1.2;font-weight:700}
+.sec-head h2:focus{outline:none}
+.sec-head p{margin:6px 0 0;max-width:64ch}
+.head-acts{display:flex;margin-inline-end:-10px}
+.side{position:sticky;top:calc(var(--top) + var(--tabs) + 20px);max-height:calc(100dvh - var(--top) - var(--tabs) - 40px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline:4px 12px;margin-inline-start:-4px}
+fieldset{border:0;margin:0;padding:0 0 18px;min-width:0}
+legend,.facet>summary{padding:0;margin-bottom:8px;font-weight:700;color:var(--ink);font-size:16px}
+.facet{padding-bottom:16px}
+.facet>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.facet>summary::-webkit-details-marker{display:none}
+.facet>summary::after{content:"";width:9px;height:9px;border:solid var(--text);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:6px;transition:transform var(--mid) var(--out)}
+.facet[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:6px 14px;border:1px solid #9a9e9a;border-radius:var(--pill);font-size:15px;transition:background var(--fast),color var(--fast),border-color var(--fast)}
+.seg input:hover+span{border-color:var(--green-ink)}
+.seg input:checked+span{background:var(--bar);border-color:var(--bar);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--green-ink);outline-offset:2px}
+.opt{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15.5px;line-height:1.3;cursor:pointer;transition:color var(--fast)}
+.opt:hover{color:var(--ink)}
+.opt input{width:19px;height:19px;margin:0;accent-color:var(--green-ink);flex-shrink:0;cursor:pointer}
+.opt .n{margin-inline-start:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.zero:not(:has(:checked)){opacity:.55}
+.switches{border-top:1px solid var(--line);padding-top:12px}
+
+.resultbar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;min-height:44px;border-bottom:1px solid var(--line-strong);padding-bottom:10px}
+.resultbar .count{margin-inline-end:auto}
+.resultbar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sort{display:flex;align-items:center;gap:8px;font-size:15.5px}
+.sort select{height:40px;border:1px solid #9a9e9a;border-radius:var(--pill);background:#fff;padding:0 14px;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips:not(:empty){padding-top:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;background:var(--green-soft);color:#35560b;border:0;border-radius:var(--pill);padding:0 14px;font-size:15px;text-align:start;transition:background var(--fast)}
+.chip:hover{background:#d5e7bb}
+.chip svg{width:13px;height:13px;flex-shrink:0}
+
+/* ---------- רשימת התוצאות, לפי רשימת הפרסומים באתר TARA ---------- */
+.group{display:flex;align-items:baseline;gap:10px;padding:26px 0 6px;font-weight:700;color:var(--ink);font-size:18px}
+.group small{font-weight:400;font-size:15px;color:var(--muted)}
+.row{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 158px;gap:4px 20px;padding:22px 8px;border-bottom:1px solid var(--line);transition:background var(--mid)}
+.row:hover{background:#fff}
+.row.closed .dial,.row.closed .body{opacity:.72}
+.dial{width:68px;height:68px;display:block}
+.dial .track{stroke:var(--line)}
+.dial .arc{stroke:var(--green)}
+.dial .core{fill:var(--bar)}
+.dial text{fill:#fff;font-family:var(--font);font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
+.dial.u .arc{stroke:var(--urgent)}
+.dial .enso-s{color:var(--green)}
+.row h3{margin:0;font-size:20px;line-height:1.32;font-weight:700;overflow-wrap:anywhere}
+.row h3 a{text-decoration:none;color:var(--green-ink)}
+.row h3 a::before{content:"";position:absolute;inset:0}          /* כל השורה לחיצה */
+.row h3 a:focus-visible{outline:none}
+.row h3 a:focus-visible::before{outline:3px solid var(--green-ink);outline-offset:-3px;border-radius:4px}
+.kick{margin:0 0 3px;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
+.tag{font-size:13.5px;font-weight:700;border-radius:var(--pill);padding:0 10px;line-height:1.7}
+.tag.new{background:var(--green);color:var(--on-green)}
+.tag.off{background:var(--sunken);color:var(--text)}
+.sum{margin:6px 0 0;max-width:68ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.facts-line{margin:6px 0 0;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 20px}
+.facts-line b{font-weight:500;color:var(--text)}
+.end{display:flex;flex-direction:column;align-items:flex-start;gap:0;font-size:15px}
+.end strong{color:var(--ink);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.end .left{font-size:15px}
+.end .left.u{color:var(--urgent);font-weight:700}
+.acts{display:flex;gap:2px;margin:6px -12px 0;position:relative;z-index:1}
+mark{background:#D9EBBD;color:inherit;border-radius:3px;padding:0 1px}
+.empty{padding:56px 16px;text-align:center}
+.empty svg{width:84px;height:84px;color:var(--green)}
+.empty h3{margin:12px 0 4px;font-size:22px}
+.empty p{margin:0 auto 18px;max-width:46ch}
+.more{display:flex;justify-content:center;padding-top:28px}
+.fab{display:none}
+
+/* ---------- חלון פרטים: נפתח מהצד, ובנייד מלמטה ---------- */
+dialog{border:0;padding:0;color:var(--text);background:#fff;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(20,22,20,0);transition:background var(--mid),overlay var(--mid) allow-discrete,display var(--mid) allow-discrete}
+dialog[open]::backdrop{background:rgba(20,22,20,.5)}
+@starting-style{dialog[open]::backdrop{background:rgba(20,22,20,0)}}
+.drawer{position:fixed;inset:0 auto 0 0;margin:0;width:min(640px,100vw);max-width:none;height:100dvh;max-height:none;transform:translateX(-100%);transition:transform var(--mid) var(--in),overlay var(--mid) allow-discrete,display var(--mid) allow-discrete}
+.drawer[open]{transform:none;transition:transform var(--slow) var(--out),overlay var(--slow) allow-discrete,display var(--slow) allow-discrete}
+@starting-style{.drawer[open]{transform:translateX(-100%)}}
+.drawer[open]{display:flex;flex-direction:column}
+.dbar{display:flex;align-items:center;gap:4px;background:var(--bar);color:#fff;padding:0 14px;min-height:60px;flex-shrink:0}
+.dbar .icon-btn{color:#fff}.dbar .icon-btn:hover{background:rgba(255,255,255,.18);color:#fff}
+.dbar .icon-btn:disabled{opacity:.35;pointer-events:none}
+.dbar :focus-visible{outline-color:#fff}
+.dbar span{margin-inline:6px auto;font-size:15px;font-variant-numeric:tabular-nums}
+.dscroll{overflow-y:auto;flex:1;padding:28px 32px 32px}
+.dscroll:focus{outline:none}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:20px;align-items:start;margin-bottom:16px}
+.dhead .dial{width:84px;height:84px}
+.dhead h2{margin:4px 0 0;font-size:26px;line-height:1.28;overflow-wrap:anywhere}
+.full{font-size:17px;line-height:1.65;margin:0 0 22px;color:#3f4449;max-width:62ch;white-space:pre-line}
+.facts{display:grid;grid-template-columns:138px minmax(0,1fr);margin:0 0 20px;border-top:1px solid var(--line-strong)}
+.facts dt,.facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.facts dd{color:var(--ink)}
+.facts a{color:var(--green-ink)}
+.note{border-inline-start:4px solid var(--green);padding:2px 14px;margin:0 0 18px;font-size:15px}
+.dfoot{display:flex;gap:8px;flex-wrap:wrap;padding:14px 32px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;flex-shrink:0}
+
+/* חלון מסננים (נייד) וחלון "על האב-טיפוס" */
+.sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:86dvh;border-radius:18px 18px 0 0;transform:translateY(100%);transition:transform var(--mid) var(--in),overlay var(--mid) allow-discrete,display var(--mid) allow-discrete}
+.sheet[open]{display:flex;flex-direction:column;transform:none;transition:transform var(--slow) var(--out),overlay var(--slow) allow-discrete,display var(--slow) allow-discrete}
+@starting-style{.sheet[open]{transform:translateY(100%)}}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 4px}
+.sheet header h2{margin:0;font-size:22px}
+.sheet .sbody{overflow-y:auto;padding:8px 20px;flex:1}
+.sheet .sfoot{display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet .sfoot .btn-green{flex:1}
+.sheet .opt{min-height:44px}.sheet .seg span{padding:9px 16px}
+#pitch{margin:auto;width:min(900px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);border-radius:var(--r);opacity:0;transform:translateY(14px);transition:opacity var(--mid),transform var(--mid) var(--out),overlay var(--mid) allow-discrete,display var(--mid) allow-discrete}
+#pitch[open]{opacity:1;transform:none}
+@starting-style{#pitch[open]{opacity:0;transform:translateY(14px)}}
+#pitch .phead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bar);padding:10px 26px;z-index:1}
+#pitch .phead h2{margin:0;color:#fff;font-size:22px}
+#pitch .phead .icon-btn{color:#fff}#pitch .phead .icon-btn:hover{background:rgba(255,255,255,.18)}
+#pitch .phead :focus-visible{outline-color:#fff}
+#pitch .pbody{padding:20px 26px 30px}
+.cmp{width:100%;border-collapse:collapse;font-size:15.5px;margin:14px 0 24px}
+.cmp th,.cmp td{text-align:start;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{border-bottom:2px solid var(--line-strong);color:var(--ink)}
+.cmp tbody th{width:118px;color:var(--ink)}
+.cmp td.before{width:32%}
+.cmp td.after{color:var(--ink)}
+.later{display:inline-block;font-size:13.5px;font-weight:700;background:#DDF0F7;color:#1B566D;border-radius:var(--pill);padding:0 10px}
+.pbody h3{font-size:20px;margin:22px 0 8px}
+.pbody li{margin-bottom:6px}
+.pbody ol,.pbody ul{margin:0;padding-inline-start:22px}
+
+/* ---------- פוטר ---------- */
+footer{background:#000;color:#C9CBC9;padding:110px 0 30px;font-size:15px;clip-path:polygon(0 72px,100% 0,100% 100%,0 100%)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 60px;align-items:start}
+footer h2{margin:0 0 8px;color:#fff;font-size:22px}
+footer p{margin:0;max-width:74ch}
+footer img{height:66px;width:auto}
+footer .bottom{grid-column:1/-1;border-top:1px solid #3a3a3a;padding-top:16px;color:#A9ABA9;font-size:14px}
+
+.toast{position:fixed;bottom:28px;left:50%;display:flex;align-items:center;gap:16px;background:var(--bar);color:#fff;padding:6px 22px;min-height:48px;border-radius:var(--pill);opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity var(--mid),transform var(--mid) var(--out),visibility var(--mid);z-index:200;max-width:calc(100vw - 32px);width:max-content}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast button{background:none;border:0;color:#C9EB97;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.toast :focus-visible{outline-color:#fff}
+
+/* ---------- מסכים קטנים ---------- */
+@media (max-width:1020px){
+  main .wrap{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .fab{display:inline-flex;position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:35;min-height:50px;padding:0 26px;box-shadow:var(--shadow)}
+  .fab{transition:opacity var(--mid),visibility var(--mid),transform var(--fast)}
+  .fab.away{opacity:0;visibility:hidden}
+  .fab:active{transform:translateX(-50%) scale(.96)}
+  .toast{bottom:84px}
+}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:34px;padding-bottom:84px}
+  .radar{display:none}
+}
+@media (max-width:640px){
+  :root{--top:60px;--tabs:52px}
+  .wrap{padding:0 16px}
+  .topbar .wrap{gap:0}
+  .navlink{padding:0 4px;font-size:15.5px;white-space:nowrap;gap:6px}
+  .navlink.radar-link,.topbar .btn .long{display:none}
+  .topbar .btn{padding:0 13px;margin-inline-start:6px;font-size:15px}
+  .logo img{height:38px}
+  .lead{font-size:17px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:-20px}
+  .stat{padding:10px 14px}
+  .stat:nth-child(odd){border-inline-start:0}
+  .stat b{font-size:32px}.stat span{font-size:15px}
+  .tabsbar{margin-top:12px}
+  .tabsbar .icon-btn{display:none}
+  .sec-head h2{font-size:27px}
+  .sort{width:100%}.sort select{flex:1}
+  .row{grid-template-columns:54px minmax(0,1fr);gap:4px 14px;padding:20px 0}
+  .dial{width:54px;height:54px}
+  .row h3{font-size:18.5px}
+  .end{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:6px}
+  .end .acts{margin:0;margin-inline-start:auto}
+  .end .lbl{display:none}
+  .drawer{inset:auto 0 0 0;width:100%;height:94dvh;border-radius:18px 18px 0 0;overflow:hidden;transform:translateY(100%)}
+  @starting-style{.drawer[open]{transform:translateY(100%)}}
+  .dscroll{padding:22px 18px}
+  .dhead{grid-template-columns:minmax(0,1fr) 62px;gap:14px}.dhead .dial{width:62px;height:62px}
+  .dhead h2{font-size:22px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts dt{border-bottom:0;padding-bottom:0;font-size:15px}.facts dd{padding-top:0}
+  .dfoot{padding-inline:18px}.dfoot .btn-green{flex:1 0 100%}.dfoot .btn-line{flex:1 0 auto;padding:0 10px;font-size:15px}
+  .cmp thead{display:none}.cmp tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+  .cmp th,.cmp td,.cmp tbody th,.cmp td.before{display:block;width:auto;border:0;padding:2px 0}
+  .cmp td.before::before{content:"היום: "}.cmp td.after::before{content:"באב-טיפוס: ";font-weight:700}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:350px){.topbar .btn{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after,::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .scope .sweep{display:none}
+}
+@media print{
+  .topbar,.radar,.tabsbar,.side,.fab,.head-acts,.acts,.searchbox,.tries,.stats,.sort,.chips,footer,.more,.toast,.skip{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .hero{background:none;clip-path:none}.hero .wrap{display:block;padding:0}
+  main .wrap{display:block;padding:0}
+  .row{break-inside:avoid;padding:10pt 0}
+  .sum{-webkit-line-clamp:unset;display:block}
+  .row h3 a::after{content:" (" attr(data-src) ")";font-size:8.5pt;font-weight:400;color:#555;word-break:break-all}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- עיגול המכחול, מתוך קובץ הלוגו הרשמי של TARA -->
+  <symbol id="enso" viewBox="0 0 82 77">
+    <path fill="currentColor" d="M43.20017,5.16186c-13.363,.696-19.475,3.765-25.62,10.299-1.23,1.399-3.509,5.115-1.222,7.703,3.213,3.636,8.558-.045,8.558-.045,0,0,6.104-1.526,15.604-3.359s10.917,2.25,17.583,4.833,7.583,5.417,9.583,9.917,2.405,11.619,2.438,14.06c.033,2.441-1.593,4.135-3.08401,8-1.491,3.86501-10.67799,9.25401-14.74599,11.356s-12.542,4.508-12.542,4.508c.678,2.43999,12.203,3.83099,13.898,2.67799,1.567-1.06599,2.204-.13599,2.204-.13599,5.593-.10201,9.261-2.563,9.261-2.563,11.571-6.987,14.321-17.65,14.321-29.987,0-20.435-14.641-38.39-36.236-37.264Z"/>
+    <path fill="currentColor" d="M2.64617,24.33486s-1.83-.609-1.098-3.781C2.28017,17.38186,10.63617,1.03586,29.78717,2.01186c0,0,.427,.976-1.464,1.342-1.891,.366-11.954,3.721-15.918,9.637-3.964,5.916-4.148,5.732-5.001,6.343-.853,.611-1.524,2.135-1.585,3.233-.061,1.098-1.404,2.683-3.173,1.768Z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#results">דילוג לתוצאות</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="#" class="navlink radar-link" id="nav-radar" aria-current="page">הרדאר</a>
+    <button type="button" class="navlink" id="nav-saved">הרשימה שלי <span class="pillnum" id="saved-count">0</span></button>
+    <button type="button" class="btn btn-green" id="open-pitch"><span><span class="long">על </span>האב-טיפוס</span></button>
+    <a class="logo" href="https://tara-il.com/" target="_blank" rel="noopener" aria-label="TARA, לאתר החברה (נפתח בחלון חדש)"><img src="assets/tara-logo.svg" alt="" width="123" height="46"></a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">רדאר <span>שימושי לשלישי</span></h1>
+      <svg class="brush" viewBox="0 0 340 13" preserveAspectRatio="none" aria-hidden="true"><path d="M340 5.5C318 3 236 1.2 168 2 96 2.8 34 4.600 0 7.400 38 7.200 74 8 112 10.200 160 12.900 238 12.800 292 10 312 9 330 7.600 340 5.500Z"/></svg>
+      <p class="lead">קולות קוראים, דיוני כנסת, מחקרים, החלטות ממשלה וחקיקה שנוגעים לעמותות ולחברה האזרחית, במקום אחד ועם קישור למקור.</p>
+      <form class="searchbox" role="search" id="hero-search">
+        <label for="q" class="sr">חיפוש בכל המדורים</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg>
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="חיפוש בכל המדורים">
+        <button type="button" class="icon-btn" id="q-clear" aria-label="ניקוי החיפוש" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </form>
+      <div class="tries"><span>למשל:</span>
+        <button type="button" class="textbtn" data-try="נוער בסיכון">נוער בסיכון</button>
+        <button type="button" class="textbtn" data-try="מוגבלות">מוגבלות</button>
+        <button type="button" class="textbtn" data-try="מתנדבים">מתנדבים</button>
+        <button type="button" class="textbtn" data-try="נגב">נגב</button>
+      </div>
+      <p class="asof" id="updated"></p>
+    </div>
+    <figure class="radar">
+      <svg class="enso" aria-hidden="true" preserveAspectRatio="none"><use href="#enso"/></svg>
+      <div class="scope" id="scope" role="img">
+        <div class="ring" style="inset:29%"></div><div class="ring" style="inset:14%"></div>
+        <div class="sweep"></div><div class="hub"></div>
+        <span class="ringlabel" style="top:29%">שבוע</span><span class="ringlabel" style="top:14%">חודש</span>
+        <div id="blips"></div>
+      </div>
+      <div class="tip" id="tip" aria-hidden="true"></div>
+      <figcaption><i></i>קול קורא פתוח לעמותות<i class="u"></i>נסגר תוך שבוע</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap"><div class="stats" id="stats" role="group" aria-label="מבט מהיר"></div></div>
+
+<div class="tabsbar" id="tabsbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="מדורים" id="tabs"><span class="ink" id="ink"></span></div>
+    <button type="button" class="icon-btn" id="jump-search" aria-label="מעבר לחיפוש" title="חיפוש (מקש /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 id="sec-title" tabindex="-1"></h2>
+        <p id="sec-desc"></p>
+      </div>
+      <div class="head-acts">
+        <button class="icon-btn" type="button" id="share" aria-label="העתקת קישור לתצוגה הזו" title="העתקת קישור לתצוגה הזו"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button class="icon-btn" type="button" id="export" aria-label="ייצוא הרשימה ל-Excel" title="ייצוא הרשימה ל-Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3h16v-3"/></svg></button>
+        <button class="icon-btn" type="button" id="print" aria-label="הדפסה" title="הדפסה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
+      </div>
+    </div>
+
+    <aside class="side" id="side" aria-label="סינון התוצאות">
+      <form id="filters">
+        <fieldset id="w-due"><legend>מועד אחרון</legend><div class="seg">
+          <label><input type="radio" name="due" value="" checked><span>הכל</span></label>
+          <label><input type="radio" name="due" value="7"><span>השבוע</span></label>
+          <label><input type="radio" name="due" value="30"><span>30 יום</span></label>
+          <label><input type="radio" name="due" value="later"><span>יותר מחודש</span></label>
+        </div></fieldset>
+        <fieldset id="w-rel"><legend>איך עמותה מגישה</legend><div class="seg">
+          <label><input type="radio" name="rel" value="" checked><span>הכל</span></label>
+          <label><input type="radio" name="rel" value="גבוהה"><span>ישירות</span></label>
+          <label><input type="radio" name="rel" value="בינונית"><span>דרך רשות או גוף מפעיל</span></label>
+        </div></fieldset>
+        <details class="facet" id="w-dom" open><summary>תחום</summary><div role="group" aria-label="תחום" data-facet="dom"></div></details>
+        <details class="facet" id="w-app"><summary>מי מגיש</summary><div role="group" aria-label="מי מגיש" data-facet="app"></div></details>
+        <details class="facet" id="w-sup"><summary>סוג תמיכה</summary><div role="group" aria-label="סוג תמיכה" data-facet="sup"></div></details>
+        <div class="switches">
+          <label class="opt"><input type="checkbox" name="fresh">רק חדשים מהשבוע</label>
+          <label class="opt" id="w-closed"><input type="checkbox" name="closed">כולל פריטים שנסגרו</label>
+        </div>
+      </form>
+    </aside>
+
+    <section id="results" tabindex="-1" aria-label="תוצאות" role="tabpanel">
+      <div class="resultbar">
+        <div class="count" id="count" role="status"></div>
+        <label class="sort">מיון <select id="f-sort">
+          <option value=""></option>
+          <option value="rel">הכי מתאים לחיפוש</option>
+          <option value="deadline">מועד קרוב קודם</option>
+          <option value="new">פורסם לאחרונה</option>
+          <option value="az">לפי שם (א-ת)</option>
+        </select></label>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="list"></div>
+      <div class="more" id="more"></div>
+    </section>
+  </div>
+</main>
+
+<button type="button" class="btn btn-green fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fab-text">סינון</span></button>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>מאיפה המידע</h2>
+      <p>מרכב"ה (מערכת התמיכות), gov.il, ביטוח לאומי, משרד החינוך, אתר החקיקה הממשלתי, מאגרי הכנסת, מרכז המחקר והמידע של הכנסת, קק"ל, ג'וינט ישראל, הקרן הלאומית למדע, רשות החדשנות ומכוני מחקר. לכל פריט יש קישור למקור. לפני הגשה יש לבדוק את הפרסום המקורי.</p>
+    </div>
+    <img src="assets/tara-logo.svg" alt="TARA, Doing well by doing good" width="177" height="66">
+    <div class="bottom" id="foot-date"></div>
+  </div>
+</footer>
+
+<dialog id="item-dlg" class="drawer" aria-labelledby="item-title"></dialog>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <header><h2 id="sheet-title">סינון</h2><button class="icon-btn" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sbody" id="sheet-body"></div>
+  <div class="sfoot"><button type="button" class="btn btn-green" data-close id="sheet-show"></button><button type="button" class="btn btn-line" data-clear="all">ניקוי</button></div>
+</dialog>
+<dialog id="pitch" aria-labelledby="pitch-title">
+  <div class="phead"><h2 id="pitch-title">מה השתפר לעומת הרדאר הקיים</h2>
+    <button class="icon-btn" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pbody" id="pitch-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/data.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   רדאר שימושי לשלישי · אב-טיפוס
+   קורא את window.RADAR_DATA (data/data.js), בלי שרת ובלי API.
+   ============================================================ */
+const D = window.RADAR_DATA;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const DAY = 864e5;
+const parse = s => s ? new Date(s.slice(0,10) + "T00:00:00") : null;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const daysTo = s => { const d = parse(s); return d ? Math.round((d - TODAY) / DAY) : null; };
+const fmt = s => { const d = parse(s); return d ? `${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}` : ""; };
+const WD = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const fmtDay = s => { const d = parse(s); return d ? `יום ${WD[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}` : ""; };
+const [GEN_DATE, GEN_TIME = ""] = D.generated.split(" ");
+const WEEK_BEFORE_GEN = (() => { const d = parse(GEN_DATE); d.setDate(d.getDate() - 7); return iso(d); })();
+const norm = s => String(s || "").toLowerCase().replace(/[\u0591-\u05C7]/g, "").replace(/["'׳״`]/g, "").replace(/[-–—_/\\(),.:;]+/g, " ").replace(/\s+/g, " ").trim();
+const plural = (n, one, many) => n === 1 ? one : `${n} ${many}`;
+const daysLeftText = n => n === 0 ? "נסגר היום" : n === 1 ? "נסגר מחר" : n === 2 ? "עוד יומיים" : n < 0 ? (n === -1 ? "נסגר אתמול" : `נסגר לפני ${-n} ימים`) : `עוד ${n} ימים`;
+const REDUCED = matchMedia("(prefers-reduced-motion:reduce)");
+
+const svg = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  star:svg('<path d="m12 3 2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.900z"/>'),
+  cal:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/>'),
+  ext:svg('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+  link:svg('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),
+  x:svg('<path d="M6 6l12 12M18 6 6 18"/>', 2.2),
+  prev:svg('<path d="m9 5 7 7-7 7"/>', 2.2), next:svg('<path d="m15 5-7 7 7 7"/>', 2.2),
+};
+
+/* ---------- מדורים ---------- */
+const SECTIONS = [
+  {key:"הכל", label:"הכל", title:"כל המדורים", kind:"mixed", desc:"כל הפריטים מכל המדורים."},
+  {key:"עמותות", label:"לעמותות", title:"קולות קוראים לעמותות", kind:"call", desc:"קולות קוראים, מבחני תמיכה ומענקים שעמותות יכולות להגיש אליהם, ישירות או דרך רשות או גוף מפעיל."},
+  {key:"רשויות", label:"לרשויות", title:"קולות קוראים לרשויות", kind:"call", desc:"קולות קוראים שבהם הרשות המקומית היא המגישה. לעמותות הם רלוונטיים כשותפות או כמפעילות של התוכנית."},
+  {key:"מחקר", label:"למחקר", title:"קולות קוראים למחקר", kind:"call", desc:"מחקר, סקרים, מיפוי, ניטור ונתונים, לגופי מחקר, למוסדות אקדמיים ולארגונים עם יכולות מחקר."},
+  {key:"כנסת", label:"דיוני כנסת", title:"דיוני כנסת", kind:"update", desc:"דיונים קרובים בוועדות הכנסת, לפי יום ושעה."},
+  {key:"מחקרים", label:"פרסומים", title:"מחקרים ופרסומים", kind:"update", desc:"מסמכים של מרכז המחקר והמידע של הכנסת ופרסומים של מכוני מחקר חברתיים."},
+  {key:"ממשלה", label:"החלטות ממשלה", title:"החלטות ממשלה", kind:"update", desc:"החלטות ממשלה בנושאים שנוגעים לעמותות ולחברה האזרחית."},
+  {key:"חקיקה", label:"חקיקה", title:"חקיקה ורגולציה", kind:"update", desc:"הצעות חוק שהתקדמו, שימועים וטיוטות שפתוחים להערות הציבור."},
+  {key:"saved", label:"הרשימה שלי", title:"הרשימה שלי", kind:"mixed", desc:"פריטים ששמרת. הרשימה נשמרת בדפדפן הזה בלבד."},
+];
+const SEC = Object.fromEntries(SECTIONS.map(s => [s.key, s]));
+
+/* ---------- הכנת הפריטים ---------- */
+const isBare = u => /^https?:\/\/[^/]+\/?$/i.test(u || "");
+const ITEMS = [];
+D.calls.forEach(c => ITEMS.push({...c, kind:"call", secs:(c.tracks && c.tracks.length) ? c.tracks : ["עמותות"], date:c.published, typeLabel:"קול קורא"}));
+(D.updates || []).forEach(u => ITEMS.push({...u, kind:"update", secs:[u.section], applicants:[], typeLabel:u.type}));
+ITEMS.forEach(it => {
+  for (const k of ["domains", "applicants", "tracks", "items", "topics"]) if (it[k] != null) it[k] = [it[k]].flat(Infinity);
+  if (!Array.isArray(it.secs)) it.secs = [it.secs];
+  it.title = String(it.title || "").replace(/\s+/g, " ").trim();
+  it.dl = daysTo(it.deadline);
+  if (it.section === "כנסת") it.closed = daysTo(it.date) < 0 || /בוטל/.test(it.status || "");
+  else it.closed = it.dl !== null && it.dl < 0;
+  it.isNew = !!it.first_seen && it.first_seen >= WEEK_BEFORE_GEN;
+  it.url = it.link;
+  if (isBare(it.link)) { it.linkFixed = true; it.url = it.source_url || it.link; }
+  it.whoText = it.who || (it.applicants || []).join(", ");
+  it.st = norm([it.title, it.summary, it.details, it.publisher, it.who, it.committee, it.type, it.support, it.status, it.number, it.requester, it.location,
+    (it.items||[]).join(" "), (it.domains||[]).join(" "), (it.applicants||[]).join(" "), (it.topics||[]).join(" ")].join(" "));
+  it.stt = norm(it.title);
+});
+const BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+
+/* ---------- רשימה שמורה ---------- */
+const SAVE_KEY = "tara-radar-saved";
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || "[]")); } catch(e) {}
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch(e) {} $("saved-count").textContent = saved.size; };
+
+/* ---------- מצב (נשמר בקישור) ---------- */
+const DEF = {tab:"עמותות", q:"", dom:"", app:"", sup:"", rel:"", due:"", sort:"", fresh:"", closed:"", item:""};
+let S = {...DEF}, ignoreHash = false, itemPushed = false;
+function readHash(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  S = {...DEF};
+  for (const k of Object.keys(DEF)) if (p.has(k)) S[k] = p.get(k);
+  if (!SEC[S.tab]) S.tab = DEF.tab;
+}
+const hashFor = o => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v && v !== DEF[k]) p.set(k, v); return p.toString(); };
+const urlFor = o => { const h = hashFor(o); return location.href.split("#")[0] + (h ? "#" + h : ""); };
+function writeHash(push){
+  const url = urlFor(S); if (url === location.href) return;
+  try { history[push ? "pushState" : "replaceState"](null, "", url); }
+  catch(e) { ignoreHash = true; location.hash = hashFor(S); }   // גיבוי לסביבות שחוסמות שינוי היסטוריה
+}
+const vals = k => S[k] ? S[k].split("|") : [];
+
+/* ---------- סינון וחיפוש ---------- */
+const kindOf = tab => SEC[tab].kind;
+const inTab = (it, tab) => tab === "הכל" ? true : tab === "saved" ? saved.has(it.id) : it.secs.includes(tab);
+/* חיפוש: מספיק שמילה אחת מתאימה. פריטים שמתאימים ליותר מילים, או שהמילה בכותרת שלהם, מופיעים קודם.
+   המילה נמצאת גם בתוך מילה ארוכה יותר ("טרור" מוצא גם "הטרור", "לנפגעי טרור").
+   מילה עם תחילית (ו/ה/ב/ל/מ/ש/כ) נבדקת גם בלי התחילית ("בטרור" מוצא גם "טרור"). */
+const STOP = new Set(["של","על","עם","את","או","גם","כל","זה","זו","אל","עד","כי","אם","לא","יש","הוא","היא","the","and","of"]);
+let _tq = null, _tl = null;
+function terms(){
+  if (_tq === S.q) return _tl;
+  _tq = S.q;
+  _tl = [...new Set(norm(S.q).split(" ").filter(t => t.length > 1 && !STOP.has(t)))].map(t => {
+    const v = [t];
+    if (t.length > 3 && /^[והבלמשכ]/.test(t)) v.push(t.slice(1));
+    if (t.length > 4 && /^(וה|וב|ול|ומ|וש|שה|לה|מה|בה|כש)/.test(t)) v.push(t.slice(2));
+    return v;
+  });
+  return _tl;
+}
+const termHit = (s, v) => v.some(x => s.includes(x));
+const passQ = it => { const ts = terms(); return !ts.length || ts.some(v => termHit(it.st, v)); };
+function score(it){
+  let n = 0;
+  for (const v of terms()) { if (termHit(it.st, v)) n += 10; if (termHit(it.stt, v)) n += 5; }
+  return n;
+}
+const passClosed = it => S.closed || !it.closed || S.tab === "saved";
+const FACETS = {dom:it => it.domains || [], app:it => it.applicants || [], sup:it => it.support ? [it.support] : []};
+function passFilters(it, skip){
+  for (const k in FACETS) { if (k === skip) continue; const v = vals(k); if (v.length && !FACETS[k](it).some(x => v.includes(x))) return false; }
+  if (S.rel && it.ngo_relevance !== S.rel) return false;
+  if (S.due) {
+    if (it.dl === null) return false;
+    if (S.due === "7" && !(it.dl >= 0 && it.dl <= 7)) return false;
+    if (S.due === "30" && !(it.dl >= 0 && it.dl <= 30)) return false;
+    if (S.due === "later" && !(it.dl > 30)) return false;
+  }
+  return !S.fresh || it.isNew;
+}
+const dueKey = it => it.section === "כנסת" ? (it.date || "") + (it.time || "") : (it.deadline || "9999");
+const sortMode = () => (S.sort === "rel" && !terms().length ? "" : S.sort) || (terms().length ? "rel" : kindOf(S.tab) === "update" && S.tab !== "כנסת" ? "new" : "deadline");
+function sorted(list){
+  const mode = sortMode(), a = [...list];
+  if (mode === "rel") a.sort((x, y) => (score(y) - score(x)) || (x.closed - y.closed) || dueKey(x).localeCompare(dueKey(y)));
+  if (mode === "deadline") a.sort((x, y) => (x.closed - y.closed) || dueKey(x).localeCompare(dueKey(y)));
+  if (mode === "new") a.sort((x, y) => (y.date || y.first_seen || "").localeCompare(x.date || x.first_seen || ""));
+  if (mode === "az") a.sort((x, y) => x.title.localeCompare(y.title, "he"));
+  return a;
+}
+const current = () => sorted(ITEMS.filter(it => inTab(it, S.tab) && passClosed(it) && passQ(it) && passFilters(it)));
+
+function hl(text){
+  const ts = terms().flat().sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!ts.length) return esc(text);
+  return String(text ?? "").split(new RegExp(`(${ts.join("|")})`, "gi")).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join("");
+}
+
+/* ---------- שעון המועד: הסמל של TARA, והקשת מראה כמה זמן נשאר (עד 60 יום) ---------- */
+function dial(it){
+  const bullet = inner => `<svg class="dial" viewBox="0 0 68 68" aria-hidden="true"><use class="enso-s" href="#enso" x="3" y="4" width="62" height="58"/><circle class="core" cx="33" cy="35" r="17"/>${inner}</svg>`;
+  if (it.section === "כנסת") { const d = parse(it.date); return bullet(`<text x="33" y="41" font-size="17">${d.getDate()}</text>`); }
+  if (it.dl === null) return bullet("");
+  if (it.closed) return `<svg class="dial" viewBox="0 0 68 68" aria-hidden="true"><circle class="track" cx="34" cy="34" r="28" fill="none" stroke-width="5"/><circle class="core" cx="34" cy="34" r="19"/><text x="34" y="38" font-size="12">נסגר</text></svg>`;
+  const C = 2 * Math.PI * 28, part = Math.max(.03, Math.min(it.dl, 60) / 60), n = String(it.dl);
+  return `<svg class="dial${it.dl <= 7 ? " u" : ""}" viewBox="0 0 68 68" aria-hidden="true"><circle class="track" cx="34" cy="34" r="28" fill="none" stroke-width="2"/><circle class="arc" cx="34" cy="34" r="28" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * part).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 34 34)"/><circle class="core" cx="34" cy="34" r="19"/><text x="34" y="${n.length > 2 ? 39.5 : 40.5}" font-size="${n.length > 2 ? 15 : 19}">${n}</text></svg>`;
+}
+
+/* ---------- שורה ברשימה ---------- */
+const FIELD_NAMES = [["whoText","מי מגיש"],["details","פרטים"],["committee","ועדה"],["requester","נכתב לבקשת"],["support","סוג תמיכה"],["number","מספר"],["status","סטטוס"],["location","מקום"]];
+function foundIn(it){   // כשמילת החיפוש לא נראית בשורה, מסבירים איפה היא נמצאה
+  const ts = terms(); if (!ts.length) return "";
+  const shown = norm([it.title, it.summary, it.publisher, it.kind === "call" ? it.whoText : "", (it.domains || []).slice(0, 3).join(" ")].join(" "));
+  if (ts.some(v => termHit(shown, v))) return "";
+  for (const [k, l] of [...FIELD_NAMES]) if (it[k] && ts.some(v => termHit(norm(it[k]), v))) return `נמצא ב${l}: ${hl(String(it[k]).slice(0, 140))}`;
+  const agenda = (it.items || []).find(x => ts.some(v => termHit(norm(x), v)));
+  return agenda ? `נמצא בסדר היום: ${hl(agenda.slice(0, 140))}` : "";
+}
+function endBlock(it){
+  if (it.section === "כנסת") return `<span class="lbl">מועד הדיון</span><strong>${it.time ? esc(it.time) : fmt(it.date)}</strong><span class="left">${daysTo(it.date) === 0 ? "היום" : daysTo(it.date) === 1 ? "מחר" : fmtDay(it.date)}</span>`;
+  if (it.deadline) return `<span class="lbl">${it.kind === "call" ? "הגשה עד" : "הערות עד"}</span><strong>${fmt(it.deadline)}</strong><span class="left${!it.closed && it.dl <= 7 ? " u" : ""}">${daysLeftText(it.dl)}</span>`;
+  if (it.date) return `<span class="lbl">פורסם</span><strong>${fmt(it.date)}</strong>`;
+  if (it.kind === "update") return `<span class="lbl">נכנס לרדאר</span><strong>${fmt(it.first_seen)}</strong>`;
+  return `<span class="lbl">מועד הגשה</span><strong>באתר המפרסם</strong>`;
+}
+const saveAttrs = id => { const on = saved.has(id), t = on ? "הסרה מהרשימה שלי" : "שמירה לרשימה שלי"; return `data-save="${esc(id)}" aria-pressed="${on}" aria-label="${t}" title="${t}"`; };
+function row(it){
+  const facts = [];
+  if (it.kind === "call" && it.whoText) facts.push(`<b>מגישים:</b> ${hl(it.whoText)}`);
+  if (it.amount) facts.push(`<b>סכום:</b> ${esc(it.amount.length > 60 ? it.amount.slice(0, 60) + "…" : it.amount)}`);
+  if ((it.domains || []).length) facts.push(hl(it.domains.slice(0, 3).join(" · ")));
+  const tags = [it.closed ? `<span class="tag off">${it.section === "כנסת" ? esc(/בוטל/.test(it.status || "") ? "בוטל" : "הסתיים") : "נסגר"}</span>` : it.isNew ? `<span class="tag new">חדש</span>` : ""];
+  if (it.status && it.kind === "update" && !it.closed) tags.push(`<span class="tag off">${esc(it.status)}</span>`);
+  const found = foundIn(it);
+  return `<article class="row${it.closed ? " closed" : ""}" data-id="${esc(it.id)}">
+    ${dial(it)}
+    <div class="body">
+      <p class="kick">${tags.join("")}<span>${hl(it.publisher || "")}</span></p>
+      <h3><a href="#item=${encodeURIComponent(it.id)}" data-open="${esc(it.id)}" data-src="${esc(it.url)}">${hl(it.title)}</a></h3>
+      ${it.summary ? `<p class="sum">${hl(it.summary)}</p>` : ""}
+      ${facts.length ? `<p class="facts-line">${facts.map(f => `<span>${f}</span>`).join("")}</p>` : ""}
+      ${found ? `<p class="facts-line"><span>${found}</span></p>` : ""}
+    </div>
+    <div class="end">${endBlock(it)}
+      <div class="acts">
+        <button class="icon-btn" type="button" ${saveAttrs(it.id)}>${IC.star}</button>
+        ${it.deadline && !it.closed ? `<button class="icon-btn" type="button" data-cal="${esc(it.id)}" aria-label="הוספת המועד ליומן" title="הוספת המועד ליומן">${IC.cal}</button>` : ""}
+        <a class="icon-btn" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="לפרסום המקורי (נפתח בחלון חדש)" title="לפרסום המקורי">${IC.ext}</a>
+      </div>
+    </div>
+  </article>`;
+}
+function groupOf(it){
+  const mode = sortMode();
+  if (S.tab === "כנסת" && mode === "deadline") return fmtDay(it.date);
+  if (mode !== "deadline" || S.tab === "saved") return "";
+  if (it.closed) return "נסגרו";
+  if (it.section === "כנסת") return "דיוני כנסת קרובים";
+  if (it.dl === null) return it.kind === "call" ? "בלי מועד קבוע" : "פרסומים בלי מועד";
+  return it.dl <= 7 ? "נסגרים בשבוע הקרוב" : it.dl <= 30 ? "בחודש הקרוב" : "בהמשך";
+}
+
+/* ---------- רינדור: המדורים והמסננים נבנים פעם אחת ורק המספרים מתעדכנים, כדי שהפוקוס לא יאבד ---------- */
+const PAGE = 24;
+let LAST = [], shown = 0, lastGroup = "", facetKey = "";
+const TAB_KEYS = SECTIONS.filter(s => s.key !== "saved");
+$("ink").insertAdjacentHTML("beforebegin", TAB_KEYS.map(s => `<button class="tab" role="tab" type="button" data-tab="${esc(s.key)}" aria-controls="results">${esc(s.label)} <span class="n"></span></button>`).join(""));
+const tabEls = [...document.querySelectorAll(".tab")];
+function moveInk(){
+  const t = tabEls.find(x => x.dataset.tab === S.tab), ink = $("ink");
+  ink.style.opacity = t ? 1 : 0;
+  if (t) ink.style.transform = `translateX(${t.offsetLeft}px) scaleX(${t.offsetWidth / 100})`;
+}
+function updateTabs(reveal){
+  tabEls.forEach((el, i) => {
+    const key = el.dataset.tab, sel = key === S.tab;
+    el.querySelector(".n").textContent = ITEMS.reduce((n, it) => n + (inTab(it, key) && (S.closed || !it.closed) && passQ(it) ? 1 : 0), 0);
+    el.setAttribute("aria-selected", sel);
+    el.tabIndex = sel || (S.tab === "saved" && i === 0) ? 0 : -1;
+    if (sel && reveal) { const box = $("tabs"), d = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (d.left < b.left || d.right > b.right) box.scrollBy({left:d.left + d.width/2 - b.left - b.width/2, behavior:"smooth"}); }
+  });
+  $("nav-saved").toggleAttribute("aria-current", S.tab === "saved"); if (S.tab === "saved") $("nav-saved").setAttribute("aria-current", "page");
+  if (S.tab === "saved") $("nav-radar").removeAttribute("aria-current"); else $("nav-radar").setAttribute("aria-current", "page");
+  moveInk();
+}
+function updateFilters(){
+  const pool = ITEMS.filter(it => inTab(it, S.tab) && passClosed(it));
+  const hasCalls = pool.some(it => it.kind === "call");
+  const key = [S.tab, S.closed, S.tab === "saved" ? saved.size : ""].join();
+  for (const k in FACETS) {
+    const box = document.querySelector(`[data-facet="${k}"]`), sel = vals(k);
+    if (key !== facetKey) {
+      const m = new Map(); pool.forEach(it => FACETS[k](it).forEach(v => m.set(v, (m.get(v) || 0) + 1)));
+      sel.forEach(v => m.has(v) || m.set(v, 0));
+      box.innerHTML = [...m].sort((a, b) => b[1] - a[1]).map(([v]) => `<label class="opt"><input type="checkbox" name="${k}" value="${esc(v)}"><span>${esc(v)}</span><span class="n"></span></label>`).join("");
+    }
+    const live = pool.filter(it => passQ(it) && passFilters(it, k));
+    box.querySelectorAll(".opt").forEach(l => {
+      const i = l.firstElementChild, n = live.reduce((c, it) => c + (FACETS[k](it).includes(i.value) ? 1 : 0), 0);
+      i.checked = sel.includes(i.value); l.querySelector(".n").textContent = n; l.classList.toggle("zero", !n);
+    });
+    if (sel.length) box.closest("details").open = true;
+  }
+  facetKey = key;
+  $("w-app").hidden = $("w-sup").hidden = !hasCalls;
+  $("w-rel").hidden = S.tab !== "עמותות";
+  $("w-due").hidden = !pool.some(it => it.deadline);
+  $("w-closed").hidden = S.tab === "saved";
+  const f = $("filters");
+  f.due.value = S.due; f.rel.value = S.rel; f.fresh.checked = !!S.fresh; f.closed.checked = !!S.closed;
+  const so = $("f-sort"), auto = {rel:"הכי מתאים לחיפוש", new:"פורסם לאחרונה", deadline:"מועד קרוב קודם"};
+  const keep = S.sort; S.sort = ""; const def = sortMode(); S.sort = keep;
+  so.options[0].textContent = auto[def];
+  [...so.options].slice(1).forEach(o => o.hidden = o.value === def || (o.value === "rel" && !terms().length));
+  so.value = S.sort === def ? "" : S.sort;
+}
+const DUE_LABEL = {"7":"נסגר השבוע", "30":"נסגר ב-30 יום", "later":"יותר מחודש"};
+const REL_LABEL = {"גבוהה":"הגשה ישירה", "בינונית":"דרך רשות או גוף מפעיל"};
+const FILTER_KEYS = ["q","dom","app","sup","rel","due","fresh","closed"];
+function updateChips(){
+  const ch = [], add = (k, v, text) => ch.push(`<button class="chip" type="button" data-clear="${k}" data-val="${esc(v)}" aria-label="הסרת הסינון: ${esc(text)}">${esc(text)}${IC.x}</button>`);
+  if (S.q) add("q", "", `חיפוש: ${S.q}`);
+  if (S.due) add("due", "", DUE_LABEL[S.due] || S.due);
+  if (S.rel) add("rel", "", REL_LABEL[S.rel] || S.rel);
+  for (const k in FACETS) vals(k).forEach(v => add(k, v, v));
+  if (S.fresh) add("fresh", "", "חדשים מהשבוע");
+  if (S.closed) add("closed", "", "כולל שנסגרו");
+  if (ch.length > 1) ch.push(`<button class="textbtn" type="button" data-clear="all">ניקוי הכל</button>`);
+  $("chips").innerHTML = ch.join("");
+  const n = ch.length - (ch.length > 1 ? 1 : 0) - (S.q ? 1 : 0);
+  $("fab-text").textContent = n ? `סינון (${n})` : "סינון";
+}
+function appendRows(){
+  const slice = LAST.slice(shown, shown + PAGE); let h = "";
+  for (const it of slice) {
+    const g = groupOf(it);
+    if (g && g !== lastGroup) h += `<div class="group">${esc(g)} <small>${plural(LAST.filter(x => groupOf(x) === g).length, "פריט אחד", "פריטים")}</small></div>`;
+    lastGroup = g; h += row(it);
+  }
+  $("list").insertAdjacentHTML("beforeend", h);
+  shown += slice.length;
+  const left = LAST.length - shown;
+  $("more").innerHTML = left > 0 ? `<button class="btn btn-line" type="button" id="more-btn">עוד ${Math.min(PAGE, left)} פריטים (מתוך ${left} שנותרו)</button>` : "";
+}
+function updateList(how){
+  LAST = current(); shown = 0; lastGroup = "";
+  const sec = SEC[S.tab];
+  $("sec-title").textContent = S.tab === "הכל" && S.q ? `תוצאות עבור "${S.q}"` : sec.title;
+  $("sec-desc").textContent = sec.desc;
+  const hiddenClosed = S.closed || S.tab === "saved" ? 0 : ITEMS.filter(it => inTab(it, S.tab) && it.closed && passQ(it) && passFilters(it)).length;
+  $("count").innerHTML = `<b>${LAST.length}</b> ${LAST.length === 1 ? "פריט" : "פריטים"}${hiddenClosed ? `, ועוד ${hiddenClosed} שכבר ${S.tab === "כנסת" ? "הסתיימו" : "נסגרו"}` : ""}`;
+  $("sheet-show").textContent = LAST.length ? `הצגת ${plural(LAST.length, "פריט אחד", "פריטים")}` : "אין תוצאות";
+  $("export").disabled = !LAST.length;
+  $("list").innerHTML = "";
+  if (LAST.length) appendRows();
+  else {
+    $("more").innerHTML = "";
+    const isSaved = S.tab === "saved" && !saved.size, other = S.q ? ITEMS.filter(it => !it.closed && passQ(it)).length : 0;
+    const act = isSaved ? `<button class="btn btn-green" type="button" data-tab="עמותות">לקולות הקוראים</button>`
+      : other && S.tab !== "הכל" ? `<button class="btn btn-green" type="button" data-allsearch>חיפוש בכל המדורים (${other})</button>`
+      : hiddenClosed ? `<button class="btn btn-green" type="button" data-showclosed>הצגת ${plural(hiddenClosed, "פריט אחד שנסגר", "פריטים שנסגרו")}</button>`
+      : FILTER_KEYS.some(k => S[k]) ? `<button class="btn btn-green" type="button" data-clear="all">ניקוי כל הסינונים</button>` : "";
+    $("list").innerHTML = `<div class="empty"><svg aria-hidden="true"><use href="#enso"/></svg><h3>${isSaved ? "עוד לא שמרת פריטים" : "אין פריטים שמתאימים"}</h3><p>${isSaved ? "לחיצה על הכוכב ליד פריט שומרת אותו כאן." : "אפשר להסיר חלק מהסינונים או לחפש מילה אחרת."}</p>${act}</div>`;
+  }
+  if (!how || REDUCED.matches || !$("list").animate) return;
+  const ease = "cubic-bezier(.2,.8,.2,1)";
+  if (how === "tab") [...$("list").children].slice(0, 9).forEach((el, i) => el.animate([{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:300, delay:i * 30, easing:ease, fill:"backwards"}));
+  else $("list").animate([{opacity:.35}, {opacity:1}], {duration:180, easing:"ease-out"});
+}
+function render(how, push){
+  updateTabs(how === "tab"); updateFilters(); updateChips(); updateList(how); writeHash(push);
+}
+/* אחרי שינוי מדור או סינון חוזרים לראש הרשימה, רק אם כבר גללנו מעבר לו */
+function toListTop(smooth){
+  const y = $("tabsbar").nextElementSibling.getBoundingClientRect().top + scrollY - $("tabsbar").offsetHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--top"));
+  if (smooth) window.scrollTo({top:y, behavior:"smooth"}); else if (scrollY > y) window.scrollTo({top:y, behavior:"instant"});
+}
+function setTab(tab, extra){
+  S.tab = tab; Object.assign(S, extra || {});
+  if (kindOf(tab) === "update") S.app = S.sup = "";
+  if (tab !== "עמותות") S.rel = "";
+  S.sort = "";
+  render("tab", true); toListTop();
+}
+
+function renderStats(){
+  const open = ITEMS.filter(it => it.kind === "call" && !it.closed);
+  const ngo = open.filter(it => it.secs.includes("עמותות"));
+  $("stats").innerHTML = [
+    ["", ngo.length, "קולות קוראים פתוחים לעמותות", "tab=עמותות"],
+    ["u", open.filter(it => it.dl !== null && it.dl <= 7).length, "קולות קוראים נסגרים בשבוע הקרוב", "tab=הכל&due=7"],
+    ["", ITEMS.filter(it => it.isNew && !it.closed).length, "פריטים חדשים מהשבוע האחרון", "tab=הכל&fresh=1"],
+    ["", ITEMS.filter(it => it.section === "מחקרים").length, "מחקרים ופרסומים", "tab=מחקרים"],
+  ].map(([c, n, l, h]) => `<button type="button" class="stat ${c}" data-go="${esc(h)}"><b>${n}</b><span>${l}</span></button>`).join("");
+  // כל נקודה היא קול קורא. המרחק מהמרכז = ימים עד המועד האחרון (טבעת פנימית שבוע, חיצונית חודש)
+  const dots = ngo.filter(it => it.dl !== null).sort((a, b) => a.dl - b.dl);
+  $("scope").setAttribute("aria-label", `רדאר מועדים: ${dots.length} קולות קוראים פתוחים לעמותות, ${dots.filter(d => d.dl <= 7).length} מהם נסגרים תוך שבוע. אותם פריטים מופיעים ברשימה שבהמשך.`);
+  $("blips").innerHTML = dots.map((it, i) => {
+    const ang = i * 2.39996;   // זווית הזהב: פיזור אחיד בלי חפיפות
+    const r = it.dl <= 7 ? 10 + it.dl / 7 * 9 : it.dl <= 30 ? 24 + (it.dl - 7) / 23 * 5 + (i % 3) * 3.2 : 39 + Math.min(it.dl - 30, 90) / 90 * 7;   // i % 3 מפזר מועדים זהים בתוך אותה טבעת
+    return `<span class="blip${it.dl <= 7 ? " u" : ""}" style="left:${(50 + r * Math.cos(ang)).toFixed(1)}%;top:${(50 + r * Math.sin(ang)).toFixed(1)}%;animation-delay:${Math.min(i * 14, 900)}ms" data-open="${esc(it.id)}"></span>`;
+  }).join("");
+}
+
+/* ---------- חלון פרטי פריט ---------- */
+const dlg = $("item-dlg");
+function openItem(id, push = true){
+  const it = BY_ID[id]; if (!it) { S.item = ""; return; }
+  const wasOpen = dlg.open;
+  S.item = id;
+  if (push) { writeHash(!wasOpen); if (!wasOpen) itemPushed = true; }
+  const rows = [], add = (k, v) => v && rows.push(`<dt>${k}</dt><dd>${v}</dd>`);
+  if (it.section === "כנסת") { add("מועד הדיון", `${fmtDay(it.date)}${it.time ? ", " + esc(it.time) : ""}`); add("מקום", esc(it.location)); }
+  add(it.kind === "call" ? "הגשה עד" : "הערות עד", it.deadline ? `<b>${fmt(it.deadline)}</b> (${daysLeftText(it.dl)})` : "");
+  if (it.kind === "call") {
+    add("סכום", esc(it.amount));
+    add("מי מגיש", esc(it.whoText));
+    add("הגשת עמותות", it.ngo_relevance ? ({"גבוהה":"עמותה יכולה להגיש ישירות", "בינונית":"דרך רשות או גוף מפעיל"}[it.ngo_relevance] || "לא מיועד לעמותות") : "");
+    add("סוג תמיכה", esc(it.support));
+  } else { add("סוג", esc(it.typeLabel)); add("סטטוס", esc(it.status)); }
+  add("אופן הגשה", esc(it.submission && it.submission.length > 400 ? it.submission.slice(0, 400) + "…" : it.submission));
+  add("איש קשר", esc(it.contact));
+  add("קריטריונים", it.criteria_url ? `<a href="${esc(it.criteria_url)}" target="_blank" rel="noopener">פתיחת המסמך</a>` : "");
+  add("ועדה", it.committee && it.committee !== it.publisher ? esc(it.committee) : "");
+  add("סדר היום", (it.items || []).length > 1 ? it.items.map(esc).join("<br>") : "");
+  add(it.kind === "call" ? "מספר קול קורא" : "מספר", esc(it.number));
+  add(/^אוכלוסיית יעד/.test(it.details || "") ? "פרטים" : "יחידה במשרד", esc(it.details));
+  add("נכתב לבקשת", esc(it.requester));
+  add("תחומים", esc((it.domains || []).join(" · ")));
+  if (it.section !== "כנסת") add("פורסם", fmt(it.date));
+  add("נכנס לרדאר", fmt(it.first_seen));
+  let host = it.url; try { host = new URL(it.url).hostname.replace(/^www\./i, "").toLowerCase(); } catch(e) {}
+  add("מקור", `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(host)}</a>`);
+  const gcal = it.deadline ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("מועד אחרון: " + it.title)}&dates=${it.deadline.replace(/-/g, "")}/${nextDay(it.deadline)}&details=${encodeURIComponent(it.publisher + "\n" + it.url)}` : "";
+  const i = LAST.indexOf(it), on = saved.has(it.id);
+  const active = wasOpen && document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.step : null;
+  dlg.innerHTML = `
+    <div class="dbar">
+      <button class="icon-btn" type="button" data-close aria-label="סגירה">${IC.x}</button>
+      <span>${i >= 0 ? `${i + 1} מתוך ${LAST.length}` : ""}</span>
+      <button class="icon-btn" type="button" data-copy-item="${esc(it.id)}" aria-label="העתקת קישור לפריט" title="העתקת קישור לפריט">${IC.link}</button>
+      <button class="icon-btn" type="button" data-step="-1" aria-label="הפריט הקודם" title="הפריט הקודם"${i > 0 ? "" : " disabled"}>${IC.prev}</button>
+      <button class="icon-btn" type="button" data-step="1" aria-label="הפריט הבא" title="הפריט הבא"${i >= 0 && i < LAST.length - 1 ? "" : " disabled"}>${IC.next}</button>
+    </div>
+    <div class="dscroll" tabindex="-1">
+      <div class="dhead"><div>
+        <p class="kick">${it.closed ? `<span class="tag off">${it.section === "כנסת" ? "הסתיים או בוטל" : "נסגר"}</span>` : it.isNew ? `<span class="tag new">חדש</span>` : ""}<span>${esc(it.publisher)}</span></p>
+        <h2 id="item-title">${esc(it.title)}</h2></div>${dial(it)}</div>
+      ${it.summary && !(it.items || []).length ? `<p class="full">${esc(it.summary)}</p>` : ""}
+      ${!it.summary && it.kind === "call" ? `<p class="note">המקור לא מפרסם תקציר לפריט הזה. בגרסה המלאה ייכתב כאן תקציר קצר מתוך המסמך המקורי.</p>` : ""}
+      ${it.linkFixed ? `<p class="note">הקישור במקור הנתונים הפנה לעמוד הבית של gov.il, ולכן הקישור כאן הוא לעמוד הקולות הקוראים של המפרסם.</p>` : ""}
+      <dl class="facts">${rows.join("")}</dl>
+    </div>
+    <div class="dfoot">
+      <a class="btn btn-green" href="${esc(it.url)}" target="_blank" rel="noopener">${IC.ext}לפרסום המקורי</a>
+      <button class="btn btn-line" type="button" data-save="${esc(it.id)}" aria-pressed="${on}">${IC.star}<span>${on ? "נשמר" : "שמירה"}</span></button>
+      ${it.deadline && !it.closed ? `<button class="btn btn-line" type="button" data-cal="${esc(it.id)}">${IC.cal}ליומן</button><a class="btn btn-line" href="${gcal}" target="_blank" rel="noopener">Google Calendar</a>` : ""}
+    </div>`;
+  if (!wasOpen) dlg.showModal();
+  else {
+    const b = active && dlg.querySelector(`[data-step="${active}"]:not(:disabled)`); (b || dlg.querySelector(".dscroll")).focus();
+    if (!REDUCED.matches) dlg.querySelector(".dscroll").animate([{opacity:0, transform:`translateX(${active === "-1" ? 18 : -18}px)`}, {opacity:1, transform:"none"}], {duration:220, easing:"cubic-bezier(.2,.8,.2,1)"});
+  }
+}
+dlg.addEventListener("close", () => {
+  const id = S.item; if (!id) return;
+  S.item = "";
+  if (itemPushed) { itemPushed = false; history.back(); } else writeHash();
+  if (S.tab === "saved") { updateFilters(); updateList(); }
+  const a = document.querySelector(`.row [data-open="${CSS.escape(id)}"]`);   // הפוקוס חוזר לפריט האחרון שנצפה
+  if (a) { a.focus({preventScroll:true}); const r = a.closest(".row").getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight) a.closest(".row").scrollIntoView({block:"center", behavior:"instant"}); }
+});
+
+function toggleSave(id, quiet){
+  const on = !saved.has(id); on ? saved.add(id) : saved.delete(id); persist();
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
+    b.setAttribute("aria-pressed", on);
+    if (b.classList.contains("icon-btn")) { b.setAttribute("aria-label", on ? "הסרה מהרשימה שלי" : "שמירה לרשימה שלי"); b.title = b.getAttribute("aria-label"); b.classList.toggle("pop", on); }
+    else b.querySelector("span").textContent = on ? "נשמר" : "שמירה";
+  });
+  if (S.tab === "saved" && !dlg.open) { updateFilters(); updateList("filter"); }
+  if (!quiet) toast(on ? "נשמר לרשימה שלי" : "הוסר מהרשימה שלי", on ? null : () => toggleSave(id, true));
+}
+
+/* ---------- יומן (קובץ ics) ---------- */
+function nextDay(d){ const x = parse(d); x.setDate(x.getDate() + 1); return iso(x).replace(/-/g, ""); }
+const icsEsc = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+function downloadIcs(it){
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TARA//Radar prototype//HE","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+    `UID:${it.id}@radar.tara`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${it.deadline.replace(/-/g, "")}`,`DTEND;VALUE=DATE:${nextDay(it.deadline)}`,
+    `SUMMARY:${icsEsc("מועד אחרון: " + it.title)}`,`DESCRIPTION:${icsEsc(it.publisher + "\n" + it.url)}`,`URL:${it.url}`,
+    "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY",`DESCRIPTION:${icsEsc("בעוד 3 ימים: " + it.title)}`,"END:VALARM","END:VEVENT","END:VCALENDAR"];
+  download(`מועד-אחרון-${it.id}.ics`, lines.join("\r\n"), "text/calendar;charset=utf-8");
+  toast("קובץ היומן ירד, עם תזכורת 3 ימים לפני המועד");
+}
+function download(name, text, type){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+/* ---------- ייצוא ל-Excel (CSV עם BOM כדי שעברית תיפתח נכון) ---------- */
+function exportCsv(){
+  const cols = [["מדור", it => it.secs.map(s => SEC[s] ? SEC[s].title : s).join(" / ")],["סוג", it => it.kind === "call" ? (it.support || "קול קורא") : it.typeLabel],
+    ["כותרת", it => it.title],["מפרסם", it => it.publisher],["מי מגיש", it => it.whoText],["סכום", it => it.amount],["תחומים", it => (it.domains || []).join(", ")],
+    ["תאריך פרסום", it => fmt(it.date)],["מועד אחרון", it => fmt(it.deadline)],["ימים שנותרו", it => it.dl ?? ""],["תקציר", it => it.summary || ""],["קישור", it => it.url]];
+  const q = v => { let s = String(v ?? ""); if (/^[=+\-@\t]/.test(s) && !/^-?\d+$/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };   // מונע הרצת נוסחאות ב-Excel
+  const csv = "\uFEFF" + [cols.map(c => q(c[0])).join(","), ...LAST.map(it => cols.map(c => q(c[1](it))).join(","))].join("\r\n");
+  download(`רדאר-${SEC[S.tab].title}-${iso(new Date())}.csv`, csv, "text/csv;charset=utf-8");
+  toast(`${plural(LAST.length, "פריט אחד יוצא", "פריטים יוצאו")} לקובץ Excel`);
+}
+async function copy(text, msg){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e) { const t = document.createElement("textarea"); t.value = text; (document.querySelector("dialog[open]") || document.body).appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  toast(msg);
+}
+let toastT;
+function toast(msg, undo){
+  const t = $("toast"), host = document.querySelector("dialog[open]") || document.body;
+  if (t.parentNode !== host) host.appendChild(t);   // חלון פתוח מכסה את שאר הדף, ולכן ההודעה עוברת לתוכו
+  t.textContent = msg;
+  if (undo) { const b = document.createElement("button"); b.type = "button"; b.textContent = "ביטול"; b.onclick = () => { undo(); t.classList.remove("show"); }; t.append(b); }
+  requestAnimationFrame(() => t.classList.add("show"));
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), undo ? 5000 : 3200);
+}
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (d.contains($("toast"))) document.body.appendChild($("toast")); }));
+
+/* ---------- חלון "על האב-טיפוס" ---------- */
+function renderPitch(){
+  const calls = ITEMS.filter(i => i.kind === "call"), open = calls.filter(i => !i.closed);
+  const noSum = open.filter(i => !i.summary).length;
+  // מספרי "הרדאר הקיים" נמדדו ב-14.12.2026 על הקובץ data.json של הרדאר (עדכון אחרון 9.12.2026)
+  const OLD = {items:219, noSum:99, bareLinks:4, last:"9.12.2026"};
+  const L = '<span class="later">בגרסה המלאה</span> ';
+  const rows = [
+    ["עיצוב", 'עיצוב עצמאי, השם "תארא" כטקסט', "שפת העיצוב של TARA: הלוגו הרשמי, הירוק והאפור, Heebo, קו המכחול והקווים האלכסוניים"],
+    ["מועדים", "תאריך בטקסט", "שעון ליד כל קול קורא מראה כמה ימים נשארו, והרשימה מחולקת לשבוע הקרוב, לחודש הקרוב ולהמשך"],
+    ["חיפוש", "בתוך מדור אחד", 'בכל המדורים יחד. מספיק שמילה אחת מופיעה בפריט, גם בתוך מילה ארוכה ("טרור" מוצא גם "הטרור")'],
+    ["סינון", "רשימות נפתחות", "אפשר לבחור כמה תחומים יחד, ולראות ליד כל אפשרות כמה פריטים יש בה"],
+    ["נתונים", `${OLD.items} פריטים, עדכון אחרון ${OLD.last}`, `${ITEMS.length} פריטים, נכון ל-${fmt(GEN_DATE)}. ${open.length} קולות קוראים פתוחים`],
+    ["פרטי הגשה", "אין סכום, איש קשר או אופן הגשה", `מוצגים כשהמקור מפרסם אותם (סכום מופיע כרגע ב-${open.filter(i => i.amount).length} קולות קוראים פתוחים). ${L}מכל המקורות`],
+    ["תקצירים", `${OLD.noSum} מתוך ${OLD.items} פריטים בלי תקציר`, `ל-${noSum} קולות קוראים פתוחים המקור לא מפרסם תקציר. ${L}תקציר מתוך המסמך המקורי`],
+    ["כרטיס פריט", "כל המידע בכרטיס הרשימה", "חלון פרטים לכל פריט, עם מעבר לפריט הבא וקישור קבוע שאפשר לשלוח"],
+    ["ייצוא ויומן", "אין", "ייצוא הרשימה המסוננת ל-Excel, והוספת מועד ליומן עם תזכורת 3 ימים לפני"],
+    ["רשימה אישית", "אין", 'שמירת פריטים ל"הרשימה שלי" בדפדפן'],
+    ["עדכון", `ידני ולא סדיר, אחרון ב-${OLD.last}`, `${L}אוטומטי פעם ביום ב-06:00, עם התראה אם סריקה נכשלת`],
+    ["מכרזים", "אין", `${L}מדור מכרזים של המגזר הציבורי`],
+  ];
+  $("pitch-body").innerHTML = `
+    <p style="margin:0">זה אב-טיפוס להדגמה. הנתונים אמיתיים, ורועננו ידנית מהמקורות ב-${fmt(GEN_DATE)}.</p>
+    <table class="cmp"><thead><tr><td></td><th scope="col">ברדאר הקיים</th><th scope="col">באב-טיפוס</th></tr></thead>
+      <tbody>${rows.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td class="before">${esc(b)}</td><td class="after">${c}</td></tr>`).join("")}</tbody></table>
+    <h3>איך ממשיכים</h3>
+    <ol><li><b>גרסה בסיסית:</b> עדכון אוטומטי פעם ביום ותקצירים אמיתיים.</li>
+      <li><b>הרחבה:</b> מדור מכרזים, כל המקורות, שדות חסרים ובדיקת נגישות מלאה.</li>
+      <li><b>השקה:</b> הטמעה באתר TARA אחרי בדיקה עם שלושה משתמשים מהקהילה.</li></ol>
+    <h3>מה צריך כדי להתחיל</h3>
+    <ul><li>אישור להוביל את הפרויקט.</li><li>גישה לקוד הסריקה הקיים, או אישור לבנות סריקה חדשה.</li><li>חשבון GitHub של TARA ומפתח API לתקצירים.</li></ul>`;
+}
+
+/* ---------- אירועים ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-open],[data-save],[data-cal],[data-clear],[data-go],[data-close],[data-copy-item],[data-step],[data-try],[data-allsearch],[data-showclosed],#more-btn");
+  if (!t) return;
+  const d = t.dataset;
+  if ("tab" in d) return setTab(d.tab);
+  if ("open" in d) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); return openItem(d.open); }
+  if ("save" in d) return toggleSave(d.save);
+  if ("cal" in d) return downloadIcs(BY_ID[d.cal]);
+  if ("step" in d) { const n = LAST[LAST.indexOf(BY_ID[S.item]) + Number(d.step)]; if (n) { while (shown < LAST.length && shown <= LAST.indexOf(n)) appendRows(); openItem(n.id); } return; }
+  if ("clear" in d) {
+    if (d.clear === "all") FILTER_KEYS.forEach(k => S[k] = "");
+    else if (d.val) S[d.clear] = vals(d.clear).filter(v => v !== d.val).join("|");
+    else S[d.clear] = "";
+    syncQ(); render("filter");
+    if (!$("sheet").open) ($("chips").querySelector("button") || $("sec-title")).focus({preventScroll:true});
+    return;
+  }
+  if ("go" in d) { const p = Object.fromEntries(new URLSearchParams(d.go)); S = {...DEF}; syncQ(); setTab(p.tab, p); return toListTop(true); }
+  if ("close" in d) return t.closest("dialog").close();
+  if ("copyItem" in d) return copy(urlFor({item:d.copyItem}), "הקישור לפריט הועתק");
+  if ("try" in d) { $("q").value = d.try; runSearch(); return toListTop(true); }
+  if ("allsearch" in d) return setTab("הכל", {dom:"", app:"", sup:"", rel:"", due:"", fresh:""});
+  if ("showclosed" in d) { S.closed = "1"; return render("filter"); }
+  if (t.id === "more-btn") { const from = $("list").children.length; appendRows(); const a = [...$("list").children].slice(from).map(x => x.querySelector("h3 a")).find(Boolean); if (a) a.focus({preventScroll:true}); }
+});
+
+function syncQ(){ $("q").value = S.q; $("q-clear").hidden = !S.q; }
+let qT;
+function runSearch(){
+  clearTimeout(qT);
+  const v = $("q").value.trim(); $("q-clear").hidden = !v;
+  if (v === S.q) return;
+  const had = !!S.q; S.q = v;
+  if (v && !had && S.tab !== "saved") { S.tab = "הכל"; S.rel = ""; }   // חיפוש חדש עובר לכל המדורים
+  render("filter");
+}
+$("q").addEventListener("input", () => { $("q-clear").hidden = !$("q").value; clearTimeout(qT); qT = setTimeout(runSearch, 160); });
+$("hero-search").addEventListener("submit", e => { e.preventDefault(); runSearch(); $("q").blur(); toListTop(true); });
+$("q-clear").addEventListener("click", () => { $("q").value = ""; runSearch(); $("q").focus(); });
+const focusSearch = () => { window.scrollTo({top:0, behavior:"smooth"}); $("q").focus({preventScroll:true}); };
+$("jump-search").addEventListener("click", focusSearch);
+
+$("filters").addEventListener("change", e => {
+  const i = e.target;
+  if (i.type === "radio") S[i.name] = i.value;
+  else if (i.name in FACETS) S[i.name] = [...$("filters").querySelectorAll(`[name="${i.name}"]:checked`)].map(x => x.value).join("|");
+  else S[i.name] = i.checked ? "1" : "";
+  render("filter"); if (!$("sheet").open) toListTop();
+});
+$("filters").addEventListener("submit", e => e.preventDefault());
+$("f-sort").addEventListener("change", e => { S.sort = e.target.value; render("filter"); });
+$("share").addEventListener("click", () => copy(urlFor({...S, item:""}), "הקישור הועתק, כולל החיפוש והסינון"));
+$("export").addEventListener("click", exportCsv);
+$("print").addEventListener("click", () => window.print());
+$("nav-saved").addEventListener("click", () => { S = {...DEF}; syncQ(); setTab("saved"); toListTop(true); });
+$("nav-radar").addEventListener("click", e => { e.preventDefault(); if (S.tab === "saved") setTab(DEF.tab); window.scrollTo({top:0, behavior:"smooth"}); });
+$("open-pitch").addEventListener("click", () => { renderPitch(); $("pitch").showModal(); });
+
+/* המסננים: בצד במסך רחב, ובחלון תחתון בנייד. זה אותו טופס, שעובר מקום */
+const WIDE = matchMedia("(min-width:1021px)");
+const placeFilters = () => { if (WIDE.matches) { if ($("sheet").open) $("sheet").close(); $("side").append($("filters")); } else $("sheet-body").append($("filters")); };
+WIDE.addEventListener("change", placeFilters); placeFilters();
+$("fab").addEventListener("click", () => $("sheet").showModal());
+$("sheet").addEventListener("close", () => toListTop());
+new IntersectionObserver(es => $("fab").classList.toggle("away", !es[0].isIntersecting), {rootMargin:"0px 0px -35% 0px"}).observe($("results"));   // כפתור הסינון מופיע רק כשהרשימה על המסך
+
+document.querySelectorAll("dialog").forEach(d => { let down = null; d.addEventListener("pointerdown", e => down = e.target); d.addEventListener("click", e => { if (e.target === d && down === d) d.close(); }); });
+$("tabs").addEventListener("keydown", e => {
+  const i = tabEls.indexOf(document.activeElement); if (i < 0) return;
+  const n = {ArrowLeft:i + 1, ArrowRight:i - 1, Home:0, End:tabEls.length - 1}[e.key]; if (n === undefined) return;
+  e.preventDefault(); const t = tabEls[(n + tabEls.length) % tabEls.length]; setTab(t.dataset.tab); t.focus({preventScroll:true});
+});
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if ((e.key === "/" || e.code === "Slash") && !document.querySelector("dialog[open]")) { e.preventDefault(); focusSearch(); }
+  if (dlg.open && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { const b = dlg.querySelector(`[data-step="${e.key === "ArrowLeft" ? 1 : -1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.focus(); b.click(); } }
+});
+$("blips").addEventListener("pointerover", e => {
+  const b = e.target.closest(".blip"); if (!b) return;
+  const it = BY_ID[b.dataset.open], t = $("tip"), f = t.parentNode.getBoundingClientRect(), r = b.getBoundingClientRect();
+  t.innerHTML = `<b>${daysLeftText(it.dl)}</b>${esc(it.title.length > 90 ? it.title.slice(0, 90) + "…" : it.title)}`;
+  t.style.right = (f.right - r.left - r.width / 2) + "px"; t.style.top = (r.top - f.top) + "px"; t.classList.add("on");
+});
+$("blips").addEventListener("pointerout", () => $("tip").classList.remove("on"));
+
+window.addEventListener("hashchange", () => {
+  if (ignoreHash) { ignoreHash = false; return; }
+  const before = hashFor({...S, item:""}), item = S.item;
+  readHash(); syncQ();
+  if (hashFor({...S, item:""}) !== before) { const want = S.item; render("tab"); S.item = want; }
+  if (S.item) { if (S.item !== item || !dlg.open) openItem(S.item, false); }
+  else if (dlg.open) { itemPushed = false; dlg.close(); }
+});
+new ResizeObserver(moveInk).observe($("tabs"));
+if (document.fonts) document.fonts.ready.then(moveInk);
+
+/* ---------- התחלה ---------- */
+readHash(); syncQ(); persist(); renderStats(); render();
+$("updated").textContent = `אב-טיפוס להדגמה. הנתונים נכונים ל-${fmt(GEN_DATE)}${GEN_TIME ? " בשעה " + GEN_TIME : ""} ומתעדכנים ידנית.`;
+$("foot-date").textContent = `אב-טיפוס להדגמה פנימית. נתונים נכונים ל-${fmt(GEN_DATE)}. הצהרת נגישות תתווסף בגרסה המלאה.`;
+if (S.item) openItem(S.item, false);
+</script>
+</body>
+</html>
